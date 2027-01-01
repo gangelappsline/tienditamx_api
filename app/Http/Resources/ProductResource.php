@@ -16,6 +16,7 @@ class ProductResource extends JsonResource
             'supplier_id' => $this->supplier_id,
             'presentation' => $this->presentation,
             'unit' => $this->unit,
+            'price' => $this->price, 
             'is_bulk' => $this->is_bulk,
             'is_by_piece' => $this->is_by_piece,
             'rotation_priority' => $this->rotation_priority,

@@ -15,6 +15,7 @@ class Product extends Model
         'supplier_id',
         'presentation',
         'unit',
+        'price',
         'is_bulk',
         'is_by_piece',
         'rotation_priority',
