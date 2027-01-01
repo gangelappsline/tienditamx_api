@@ -15,6 +15,7 @@ return new class extends Migration
             $table->foreignId('supplier_id')->nullable()->constrained('suppliers');
             $table->string('presentation', 100)->nullable();
             $table->string('unit', 50)->nullable();
+            $table->decimal('price',10,2)->default(0.00);
             $table->boolean('is_bulk')->default(false);
             $table->boolean('is_by_piece')->default(false);
             $table->enum('rotation_priority', ['alta', 'media', 'baja'])->default('media');

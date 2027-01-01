@@ -9,21 +9,47 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
+
+
     public function search(Request $request): AnonymousResourceCollection
     {
         $validated = $request->validate([
-            'query' => ['nullable', 'string'],
+            'query'    => ['nullable', 'string'],
+            'category' => ['nullable', 'string'],
         ]);
 
-        $query = trim($validated['query'] ?? '');
+        $query    = trim($validated['query'] ?? '');
+        $category = trim($validated['category'] ?? '');
+
+        // Activar el log de queries
+        DB::enableQueryLog();
 
         $products = Product::query()
             ->with(['category', 'supplier'])
-            ->when($query !== '', fn ($builder) => $builder->where('name', 'like', '%'.$query.'%'))
+            ->when($query !== '', function ($builder) use ($query) {
+                $builder->where('name', 'like', '%' . $query . '%');
+            })
+            ->when($category !== '', function ($builder) use ($category) {
+                $builder->where('category_id', $category);
+            })
             ->get();
+
+        // Obtener las queries ejecutadas
+        $queries = DB::getQueryLog();
+
+        // Registrar en el log
+        Log::info('Búsqueda de productos ejecutada', [
+            'params'  => [
+                'query'    => $query,
+                'category' => $category,
+            ],
+            'queries' => $queries,
+        ]);
 
         return ProductResource::collection($products);
     }
