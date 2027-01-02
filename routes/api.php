@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\BenefitController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\ProductPhotoController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SupplierController;
@@ -18,6 +19,7 @@ Route::apiResource('categories', CategoryController::class);
 
 Route::get('products', [ProductController::class, 'search'])->name('api.products.search');
 Route::apiResource('products', ProductController::class)->except(['index']);
+Route::apiResource('products/{id}/photo', ProductPhotoController::class)->only(['store','update']);
 
 Route::apiResource('suppliers', SupplierController::class);
 
